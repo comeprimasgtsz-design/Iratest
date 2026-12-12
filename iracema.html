@@ -270,8 +270,17 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);col
 <div class="servers">
 <article class="card"><div class="in"><div class="kind">Servidor primário</div><h3>Domínio próprio</h3><div class="url">https://iracemaflix-addon.eu.cc/manifest.json</div><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small><div class="bars"><b></b><b></b><b></b><b></b></div></div><div class="act"><a class="btn main" href="stremio://iracemaflix-addon.eu.cc/manifest.json">Adicionar</a><a class="btn" href="https://iracemaflix-addon.eu.cc/manifest.json" target="_blank" rel="noreferrer">Manifesto</a><button type="button" class="btn copy" data-copy="https://iracemaflix-addon.eu.cc/manifest.json">Copiar</button></div></div></article>
 <article class="card"><div class="in"><div class="kind">Servidor secundário</div><h3>BeamUp</h3><div class="url">https://6880ee460bc3-iracemaflix.baby-beamup.club/manifest.json</div><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small><div class="bars"><b></b><b></b><b></b><b></b></div></div><div class="act"><a class="btn main" href="stremio://6880ee460bc3-iracemaflix.baby-beamup.club/manifest.json">Adicionar</a><a class="btn" href="https://6880ee460bc3-iracemaflix.baby-beamup.club/manifest.json" target="_blank" rel="noreferrer">Abrir</a><button type="button" class="btn copy" data-copy="https://6880ee460bc3-iracemaflix.baby-beamup.club/manifest.json">Copiar</button></div></div></article>
-<article class="card"><div class="in"><div class="kind">Servidor alternativo</div><h3>Manus</h3><div class="url">https://iracemaaddon-gwh4ev3d.manus.space/manifest.json</div><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small><div class="bars"><b></b><b></b><b></b><b></b></div></div><div class="act"><a class="btn main" href="stremio://8328-ip3xbpvu8b97eadkt7gue-a39a30b8.us5.manus.computer/manifest.json">Adicionar</a><a class="btn" href="https://iracemaaddon-gwh4ev3d.manus.space/manifest.json" target="_blank" rel="noreferrer">Abrir</a><button type="button" class="btn copy" data-copy="https://iracemaaddon-gwh4ev3d.manus.space/manifest.json">Copiar</button></div></div></article>
+<article class="card"><div class="in"><div class="kind">Servidor alternativo</div><h3>Manus</h3><div class="url">https://8328-ip3xbpvu8b97eadkt7gue-a39a30b8.us5.manus.computer/manifest.json</div><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small><div class="bars"><b></b><b></b><b></b><b></b></div></div><div class="act"><a class="btn main" href="stremio://8328-ip3xbpvu8b97eadkt7gue-a39a30b8.us5.manus.computer/manifest.json">Adicionar</a><a class="btn" href="https://8328-ip3xbpvu8b97eadkt7gue-a39a30b8.us5.manus.computer/manifest.json" target="_blank" rel="noreferrer">Abrir</a><button type="button" class="btn copy" data-copy="https://8328-ip3xbpvu8b97eadkt7gue-a39a30b8.us5.manus.computer/manifest.json">Copiar</button></div></div></article>
 </div>
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem;margin-top:.6rem}
+.svcrow{border:1px solid var(--line);border-radius:.9rem;padding:.8rem 1rem;background:#ffffff08}
+.svcrow b{display:block;font-size:.85rem}
+.svcrow .st{margin-top:.4rem}
+</style>
+<h3 style="margin:1.4rem 0 .2rem;font-size:1rem">Serviços de apoio</h3>
+<small style="color:var(--muted)">Mostra só o status de cada serviço.</small>
+<div class="svc" id="svc"><div class="svcrow" data-k="iptv"><b>IPTV</b><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small></div></div><div class="svcrow" data-k="sites"><b>Sites e provedores</b><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small></div></div><div class="svcrow" data-k="animes"><b>Animes</b><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small></div></div><div class="svcrow" data-k="tv"><b>TV</b><div class="st" data-state="check"><i></i><span class="stt">Verificando…</span><small class="stm"></small></div></div></div>
 <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0"><button type="button" class="btn recheck" id="recheck">↻ Verificar agora</button><small id="lastcheck" style="color:var(--muted)"></small></div>
 <div class="note"><strong>Dica:</strong> o status é verificado em tempo real no seu navegador (verde = ativo, amarelo = instável/lento, vermelho = offline, cinza = servidor responde mas o navegador não permite confirmar). Se um servidor der erro ao reproduzir, remova o addon antigo e adicione de novo usando outro manifesto.</div>
 </section>
@@ -391,6 +400,7 @@ function team(n,src,sp){var d=document.createElement('div');d.className='tm';
   var s=document.createElement('span');s.textContent=n;d.appendChild(s);return d}
 function evRender(cat){
   evg.innerHTML='';
+  if(EVNOTE&&EV.length){var nt=document.createElement('div');nt.style.cssText='grid-column:1/-1;color:var(--muted);font-size:.85rem';nt.textContent=EVNOTE;evg.appendChild(nt)}
   var l=EV.filter(function(e){return cat==='Todos'||e.category===cat}).slice(0,30);
   if(!l.length){evg.textContent='Nenhum evento para hoje.';return}
   l.forEach(function(e){
@@ -411,15 +421,40 @@ function evRender(cat){
       bn.appendChild(ic);
       var t=document.createElement('div');t.className='evtt';t.textContent=e.title;bn.appendChild(t);c.appendChild(bn)}
     evg.appendChild(c)})}
-fetch('https://reidosembeds.lat/api/eventos').then(function(r){return r.json()}).then(function(d){
-  var today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
-  EV=(d.data||[]).filter(function(e){return e.status==='live'||(e.start_time||'').slice(0,10)===today});
-  EV.sort(function(a,b){return (b.status==='live')-(a.status==='live')||a.start_time.localeCompare(b.start_time)});
-  var cats=['Todos'];EV.forEach(function(e){if(e.category&&cats.indexOf(e.category)<0)cats.push(e.category)});
-  cats.forEach(function(k,i){var f=document.createElement('button');f.type='button';f.className='fchip';f.textContent=k;f.setAttribute('aria-pressed',i===0);
-    f.addEventListener('click',function(){evt.querySelectorAll('.fchip').forEach(function(z){z.setAttribute('aria-pressed',z===f)});evRender(k)});evt.appendChild(f)});
-  evRender('Todos');
-}).catch(function(){evg.textContent='Não foi possível carregar a agenda agora.'});
+function evNorm(e){
+  var o=Object.assign({},e),t=e.teams||{},h=t.home||{},a=t.away||{};
+  if(!o.time1_name&&h.name){o.time1_name=h.name;o.time1=h.logo||''}
+  if(!o.time2_name&&a.name){o.time2_name=a.name;o.time2=a.logo||''}
+  if(!o.visual_model)o.visual_model=(o.time1_name&&o.time2_name)?'versus':'single';
+  var ts=Number(e.start_timestamp);
+  o.start_time=String(e.start_time||(ts>0?new Date(ts*1000).toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}):'')).replace('T',' ');
+  return o}
+var EVNOTE='';
+function evLoad(){
+  evg.textContent='Carregando agenda...';evt.innerHTML='';
+  var st=function(e){return String(e.start_time||'').replace('T',' ')};
+  var asc=function(a,b){return st(a).localeCompare(st(b))};
+  fetch('https://api.reidoscanais.love/sports',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
+    var all=(Array.isArray(d)?d:(d.data||d.events||[])).map(evNorm);
+    var nowSP=new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}),today=nowSP.slice(0,10);
+    EV=all.filter(function(e){return e.status==='live'||st(e).slice(0,10)===today});
+    EVNOTE='';
+    if(!EV.length){
+      var fut=all.filter(function(e){return e.status!=='live'&&st(e)>=nowSP}).sort(asc);
+      if(fut.length){var day=st(fut[0]).slice(0,10);
+        EV=fut.filter(function(e){return st(e).slice(0,10)===day});
+        EVNOTE='Sem eventos hoje. Próximos jogos em '+day.slice(8,10)+'/'+day.slice(5,7)+':'}
+    }
+    EV.sort(function(a,b){return (b.status==='live')-(a.status==='live')||asc(a,b)});
+    var cats=['Todos'];EV.forEach(function(e){if(e.category&&cats.indexOf(e.category)<0)cats.push(e.category)});
+    cats.forEach(function(k,i){var f=document.createElement('button');f.type='button';f.className='fchip';f.textContent=k;f.setAttribute('aria-pressed',i===0);
+      f.addEventListener('click',function(){evt.querySelectorAll('.fchip').forEach(function(z){z.setAttribute('aria-pressed',z===f)});evRender(k)});evt.appendChild(f)});
+    evRender('Todos');
+  }).catch(function(err){
+    evg.textContent='Não foi possível carregar a agenda agora ('+((err&&err.message)||'erro')+'). ';
+    var rb=document.createElement('button');rb.type='button';rb.className='btn';rb.textContent='Tentar de novo';rb.onclick=evLoad;evg.appendChild(rb)});
+}
+evLoad();
 document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){
   var r=document.getElementById(b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'})})});
 
@@ -556,9 +591,24 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame();
                  :{ok:false,ms:ms,err:'sem conexão com o servidor'}});
     });
   }
-  function seq(url){
+  var API={iptv:'aHR0cHM6Ly9hcGl4dHJlYW0tcHJvZHVjdGlvbi51cC5yYWlsd2F5LmFwcC8=',sites:'aHR0cHM6Ly9hcGlwcm92ZWRvci1wcm9kdWN0aW9uLnVwLnJhaWx3YXkuYXBwLw==',animes:'aHR0cHM6Ly9hbmltZXByb3ZlZG9yLXByb2R1Y3Rpb24udXAucmFpbHdheS5hcHAv',tv:'aHR0cHM6Ly9hcGl0dmFkZG9uLXByb2R1Y3Rpb24udXAucmFpbHdheS5hcHAv'};
+  function dec(k){try{return atob(API[k])}catch(e){return ''}}
+  function probeApi(url){
+    var t0=performance.now(),c=new AbortController(),to=setTimeout(function(){c.abort()},TIMEOUT);
+    return fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit'})
+      .then(function(r){return r.text().then(function(t){return {r:r,t:t}},function(){return {r:r,t:''}})})
+      .then(function(x){clearTimeout(to);var ms=Math.round(performance.now()-t0);
+        if(x.r.status>=500)return {ok:false,ms:ms,err:'erro '+x.r.status};
+        if(x.r.status===404&&/application not found/i.test(x.t))return {ok:false,ms:ms,err:'aplicação parada'};
+        return {ok:true,ms:ms}},
+      function(e){clearTimeout(to);
+        if(e.name==='AbortError')return {ok:false,ms:Math.round(performance.now()-t0),err:'timeout'};
+        var t1=performance.now();
+        return reach(url).then(function(up){return up?{ok:true,ms:Math.round(performance.now()-t1)}:{ok:false,ms:Math.round(performance.now()-t0),err:'sem conexão com o servidor'}})});
+  }
+  function seq(url,fn){
     var out=[],p=Promise.resolve();
-    for(var i=0;i<TRIES;i++)p=p.then(function(){return probe(url).then(function(r){out.push(r)})}).then(function(){return new Promise(function(z){setTimeout(z,350)})});
+    for(var i=0;i<TRIES;i++)p=p.then(function(){return (fn||probe)(url).then(function(r){out.push(r)})}).then(function(){return new Promise(function(z){setTimeout(z,350)})});
     return p.then(function(){return out});
   }
   function classify(rs){
@@ -582,10 +632,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame();
     if(btn){btn.disabled=true;btn.textContent='Verificando…'}
     var cards=[].slice.call(document.querySelectorAll('#servidores .card'));
     cards.forEach(function(c){var s=c.querySelector('.st');s.dataset.state='check';s.querySelector('.stt').textContent='Verificando…';s.querySelector('.stm').textContent=''});
+    var rows=[].slice.call(document.querySelectorAll('#svc .svcrow'));
+    rows.forEach(function(c){var s=c.querySelector('.st');s.dataset.state='check';s.querySelector('.stt').textContent='Verificando…';s.querySelector('.stm').textContent=''});
     Promise.all(cards.map(function(c){
       var u=c.querySelector('.copy').dataset.copy;
       return seq(u).then(function(rs){paint(c,classify(rs))});
-    })).then(function(){
+    }).concat(rows.map(function(r){
+      return seq(dec(r.dataset.k),probeApi).then(function(rs){paint(r,classify(rs))});
+    }))).then(function(){
       busy=false;
       var sts=cards.map(function(c){return c.querySelector('.st').dataset.state}),lv=document.querySelector('.live span');
       if(lv&&sts.indexOf('unk')<0)lv.textContent=sts.indexOf('ok')>-1?'Servidores online':(sts.indexOf('slow')>-1?'Servidores instáveis':'Servidores offline');
